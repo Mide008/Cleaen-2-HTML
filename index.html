@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cleaen - Smart Energy Management for Modern Living</title>
+    <meta name="description" content="Monitor, understand, and reduce your energy consumption with Cleaen's intelligent dashboard, automation, and gamification.">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="landing-page">
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="container nav-container">
+            <div class="logo">
+                <div class="logo-icon">
+                    <!-- <svg viewBox="0 0 40 40" fill="none">
+                        <path d="M20 5C12 5 8 12 8 20C8 25 10 28 13 30L20 35L27 30C30 28 32 25 32 20C32 12 28 5 20 5Z" fill="url(#leafGradient)"/>
+                        <path d="M20 10C20 10 15 15 15 20C15 23 17 25 20 25C23 25 25 23 25 20C25 15 20 10 20 10Z" fill="rgba(255,255,255,0.3)"/>
+                        <defs>
+                            <linearGradient id="leafGradient" x1="8" y1="5" x2="32" y2="35">
+                                <stop offset="0%" stop-color="#4ADE80"/>
+                                <stop offset="100%" stop-color="#1E5631"/>
+                            </linearGradient>
+                        </defs>
+                    </svg> -->
+                </div>
+                <img src="./images/Cleaen Logo2.png" alt="CLEsAEN Logo" class="logo-image">
+            </div>
+            <div class="nav-links">
+                <a href="#features" class="nav-link">Features</a>
+                <a href="#pricing" class="nav-link">Pricing</a>
+                <a href="login.html" class="nav-link">Login</a>
+                <a href="signup.html" class="btn btn-primary">Get Started</a>
+            </div>
+            <button class="mobile-menu-toggle" id="mobileMenuToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-background">
+            <div class="gradient-orb orb-1"></div>
+            <div class="gradient-orb orb-2"></div>
+            <div class="gradient-orb orb-3"></div>
+            <div class="grid-overlay"></div>
+        </div>
+        <div class="container hero-container">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <span class="badge-icon">⚡</span>
+                    <span>AI-Powered Energy Intelligence</span>
+                </div>
+                <h1 class="hero-title">
+                    Take Control of Your
+                    <span class="gradient-text">Energy Future</span>
+                </h1>
+                <p class="hero-subtitle">
+                    Monitor, optimize, and reduce your energy consumption with real-time insights, 
+                    intelligent automation, and gamified savings challenges.
+                </p>
+                <div class="hero-cta">
+                    <a href="signup.html" class="btn btn-primary btn-large">
+                        <span>Start Saving Today</span>
+                        <svg class="btn-icon" viewBox="0 0 20 20" fill="currentColor">
+                            <path d="M10 3L16 10L10 17M16 10H4"/>
+                        </svg>
+                    </a>
+                    <a href="#how-it-works" class="btn btn-secondary btn-large">
+                        <span>See How It Works</span>
+                    </a>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <div class="stat-value">32%</div>
+                        <div class="stat-label">Average Savings</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">50K+</div>
+                        <div class="stat-label">Active Users</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">24/7</div>
+                        <div class="stat-label">Real-time Monitoring</div>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="dashboard-preview">
+                    <div class="preview-glow"></div>
+                    <div class="preview-content">
+                        <div class="preview-header">
+                            <div class="preview-dots">
+                                <span></span><span></span><span></span>
+                            </div>
+                        </div>
+                        <div class="preview-body">
+                            <div class="preview-metric">
+                                <div class="metric-icon">⚡</div>
+                                <div class="metric-data">
+                                    <span class="metric-value">2.4 kWh</span>
+                                    <span class="metric-label">Current Usage</span>
+                                </div>
+                                <div class="metric-trend positive">-12%</div>
+                            </div>
+                            <div class="preview-chart">
+                                <div class="chart-bar" style="height: 60%"></div>
+                                <div class="chart-bar" style="height: 80%"></div>
+                                <div class="chart-bar active" style="height: 45%"></div>
+                                <div class="chart-bar" style="height: 70%"></div>
+                                <div class="chart-bar" style="height: 55%"></div>
+                            </div>
+                            <div class="preview-devices">
+                                <div class="device-item active">
+                                    <div class="device-icon">💡</div>
+                                    <span>Lights</span>
+                                </div>
+                                <div class="device-item">
+                                    <div class="device-icon">❄️</div>
+                                    <span>AC</span>
+                                </div>
+                                <div class="device-item active">
+                                    <div class="device-icon">📺</div>
+                                    <span>TV</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Everything You Need to Save Energy</h2>
+                <p class="section-subtitle">Powerful features designed for maximum efficiency and savings</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <div class="icon-3d icon-dashboard"></div>
+                    </div>
+                    <h3 class="feature-title">Real-Time Dashboard</h3>
+                    <p class="feature-description">Monitor your energy consumption live with beautiful, intuitive visualizations and instant insights.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <div class="icon-3d icon-automation"></div>
+                    </div>
+                    <h3 class="feature-title">Smart Automation</h3>
+                    <p class="feature-description">Set rules and schedules to automatically optimize your devices and reduce waste without lifting a finger.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <div class="icon-3d icon-analytics"></div>
+                    </div>
+                    <h3 class="feature-title">AI-Powered Insights</h3>
+                    <p class="feature-description">Get personalized recommendations and predictions to maximize your savings based on your usage patterns.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <div class="icon-3d icon-gamification"></div>
+                    </div>
+                    <h3 class="feature-title">Gamified Challenges</h3>
+                    <p class="feature-description">Compete in challenges, earn your Cleaen Score, and unlock rewards while saving energy and money.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <div class="icon-3d icon-control"></div>
+                    </div>
+                    <h3 class="feature-title">Device Control</h3>
+                    <p class="feature-description">Turn devices on or off remotely, set limits, and track individual appliance consumption from anywhere.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <div class="icon-3d icon-carbon"></div>
+                    </div>
+                    <h3 class="feature-title">Carbon Tracking</h3>
+                    <p class="feature-description">Understand your environmental impact and contribute to a sustainable future with detailed carbon footprint analytics.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section id="how-it-works" class="how-it-works">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Get Started in 3 Simple Steps</h2>
+                <p class="section-subtitle">Begin saving energy and money in minutes</p>
+            </div>
+            <div class="steps-container">
+                <div class="step">
+                    <div class="step-number">01</div>
+                    <div class="step-content">
+                        <h3 class="step-title">Sign Up & Onboard</h3>
+                        <p class="step-description">Create your free account and tell us about your household and energy goals.</p>
+                    </div>
+                    <div class="step-visual">
+                        <div class="visual-icon">👤</div>
+                    </div>
+                </div>
+                <div class="step-connector"></div>
+                <div class="step">
+                    <div class="step-number">02</div>
+                    <div class="step-content">
+                        <h3 class="step-title">Connect Your Devices</h3>
+                        <p class="step-description">Link your smart devices or use our simulated dashboard to start tracking immediately.</p>
+                    </div>
+                    <div class="step-visual">
+                        <div class="visual-icon">🔌</div>
+                    </div>
+                </div>
+                <div class="step-connector"></div>
+                <div class="step">
+                    <div class="step-number">03</div>
+                    <div class="step-content">
+                        <h3 class="step-title">Start Optimizing</h3>
+                        <p class="step-description">Watch your savings grow with real-time insights, automation, and personalized recommendations.</p>
+                    </div>
+                    <div class="step-visual">
+                        <div class="visual-icon">📊</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing" class="pricing">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Choose Your Plan</h2>
+                <p class="section-subtitle">Start free, upgrade when you need more power</p>
+            </div>
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <div class="pricing-header">
+                        <h3 class="pricing-title">Free</h3>
+                        <div class="pricing-price">
+                            <span class="price-amount">$0</span>
+                            <span class="price-period">/month</span>
+                        </div>
+                    </div>
+                    <ul class="pricing-features">
+                        <li>✓ Basic dashboard</li>
+                        <li>✓ Up to 5 devices</li>
+                        <li>✓ Basic Cleaen Score</li>
+                        <li>✓ Limited analytics</li>
+                        <li>✓ Community support</li>
+                    </ul>
+                    <a href="signup.html" class="btn btn-secondary">Start Free</a>
+                </div>
+                <div class="pricing-card featured">
+                    <div class="pricing-badge">Most Popular</div>
+                    <div class="pricing-header">
+                        <h3 class="pricing-title">Pro</h3>
+                        <div class="pricing-price">
+                            <span class="price-amount">$29</span>
+                            <span class="price-period">/month</span>
+                        </div>
+                    </div>
+                    <ul class="pricing-features">
+                        <li>✓ Everything in Free</li>
+                        <li>✓ Unlimited devices</li>
+                        <li>✓ Advanced AI predictions</li>
+                        <li>✓ Smart automation</li>
+                        <li>✓ Full analytics</li>
+                        <li>✓ Carbon footprint tracking</li>
+                        <li>✓ Challenges system</li>
+                        <li>✓ Priority support</li>
+                    </ul>
+                    <a href="signup.html" class="btn btn-primary">Start Pro Trial</a>
+                </div>
+                <div class="pricing-card">
+                    <div class="pricing-header">
+                        <h3 class="pricing-title">Enterprise</h3>
+                        <div class="pricing-price">
+                            <span class="price-amount">$99</span>
+                            <span class="price-period">/month</span>
+                        </div>
+                    </div>
+                    <ul class="pricing-features">
+                        <li>✓ Everything in Pro</li>
+                        <li>✓ Multi-property management</li>
+                        <li>✓ Custom integrations</li>
+                        <li>✓ Advanced analytics</li>
+                        <li>✓ Dedicated account manager</li>
+                        <li>✓ SLA guarantee</li>
+                        <li>✓ 24/7 support</li>
+                    </ul>
+                    <a href="signup.html" class="btn btn-secondary">Contact Sales</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Frequently Asked Questions</h2>
+            </div>
+            <div class="faq-list">
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>How does Cleaen help me save money?</span>
+                        <svg class="faq-icon" viewBox="0 0 20 20" fill="currentColor">
+                            <path d="M5 8L10 13L15 8"/>
+                        </svg>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Cleaen provides real-time monitoring of your energy consumption, identifies wasteful patterns, and offers AI-powered recommendations. Our automation features help you optimize device usage during off-peak hours, and our gamification system motivates consistent energy-saving behaviors.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>Do I need smart devices to use Cleaen?</span>
+                        <svg class="faq-icon" viewBox="0 0 20 20" fill="currentColor">
+                            <path d="M5 8L10 13L15 8"/>
+                        </svg>
+                    </button>
+                    <div class="faq-answer">
+                        <p>No! While Cleaen works great with smart devices, you can start with our simulated dashboard to understand energy patterns and learn optimization strategies. As you upgrade to smart devices, Cleaen seamlessly integrates them for real-time control.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>What is the Cleaen Score?</span>
+                        <svg class="faq-icon" viewBox="0 0 20 20" fill="currentColor">
+                            <path d="M5 8L10 13L15 8"/>
+                        </svg>
+                    </button>
+                    <div class="faq-answer">
+                        <p>The Cleaen Score is a gamified metric that tracks your energy efficiency. It's calculated based on energy reduction, automation usage, consistency, and peak-hour avoidance. As your score increases, you unlock levels, badges, and rewards!</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>Can I cancel my subscription anytime?</span>
+                        <svg class="faq-icon" viewBox="0 0 20 20" fill="currentColor">
+                            <path d="M5 8L10 13L15 8"/>
+                        </svg>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Absolutely! You can cancel your Pro or Enterprise subscription at any time from your account settings. Your data will remain accessible, and you'll automatically switch to the Free tier.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <div class="cta-content">
+                <h2 class="cta-title">Ready to Transform Your Energy Usage?</h2>
+                <p class="cta-subtitle">Join thousands of users saving money and the planet</p>
+                <a href="signup.html" class="btn btn-primary btn-large">
+                    <span>Get Started Free</span>
+                    <svg class="btn-icon" viewBox="0 0 20 20" fill="currentColor">
+                        <path d="M10 3L16 10L10 17M16 10H4"/>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-container">
+            <div class="footer-simple">
+                <div class="footer-left">
+                    <div class="logo">
+                        <div class="logo-icon">
+                            <!-- <svg viewBox="0 0 40 40" fill="none">
+                                <path d="M20 5C12 5 8 12 8 20C8 25 10 28 13 30L20 35L27 30C30 28 32 25 32 20C32 12 28 5 20 5Z" fill="url(#leafGradientFooter)"/>
+                                <path d="M20 10C20 10 15 15 15 20C15 23 17 25 20 25C23 25 25 23 25 20C25 15 20 10 20 10Z" fill="rgba(255,255,255,0.3)"/>
+                                <defs>
+                                    <linearGradient id="leafGradientFooter" x1="8" y1="5" x2="32" y2="35">
+                                        <stop offset="0%" stop-color="#4ADE80"/>
+                                        <stop offset="100%" stop-color="#1E5631"/>
+                                    </linearGradient>
+                                </defs>
+                            </svg> -->
+                        </div>
+                        <img src="./images/Cleaen Logo2.png" alt="CLEsAEN Logo" class="logo-image">
+                    </div>
+                    <p class="footer-copyright">&copy; 2025 Cleaen. All rights reserved.</p>
+                </div>
+                <div class="footer-links-simple">
+                    <a href="#privacy">Privacy</a>
+                    <a href="#terms">Terms</a>
+                    <a href="#contact">Contact</a>
+                    <a href="dashboard.html">Dashboard</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="main.js"></script>
+</body>
+</html>

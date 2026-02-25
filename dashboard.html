@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Cleaen</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="dashboard-page">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="logo">
+                <div class="logo-icon">
+                    <svg viewBox="0 0 40 40" fill="none">
+                        <path d="M20 5C12 5 8 12 8 20C8 25 10 28 13 30L20 35L27 30C30 28 32 25 32 20C32 12 28 5 20 5Z" fill="url(#leafGrad)"/>
+                        <path d="M20 10C20 10 15 15 15 20C15 23 17 25 20 25C23 25 25 23 25 20C25 15 20 10 20 10Z" fill="rgba(255,255,255,0.3)"/>
+                        <defs>
+                            <linearGradient id="leafGrad" x1="8" y1="5" x2="32" y2="35">
+                                <stop offset="0%" stop-color="#4ADE80"/>
+                                <stop offset="100%" stop-color="#1E5631"/>
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                </div>
+                <img src="./images/Cleaen Logo2.png" alt="CLEsAEN Logo" class="logo-image">
+            </div>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="dashboard.html" class="nav-item active">
+                <span class="nav-icon">📊</span>
+                <span>Dashboard</span>
+            </a>
+            <a href="analytics.html" class="nav-item">
+                <span class="nav-icon">📈</span>
+                <span>Analytics</span>
+            </a>
+            <a href="devices.html" class="nav-item">
+                <span class="nav-icon">🔌</span>
+                <span>Devices</span>
+            </a>
+            <a href="challenges.html" class="nav-item">
+                <span class="nav-icon">🎯</span>
+                <span>Challenges</span>
+            </a>
+            <a href="leaderboard.html" class="nav-item">
+                <span class="nav-icon">🏆</span>
+                <span>Leaderboard</span>
+            </a>
+            <a href="settings.html" class="nav-item">
+                <span class="nav-icon">⚙️</span>
+                <span>Settings</span>
+            </a>
+        </nav>
+        <div class="sidebar-footer">
+            <div class="user-profile">
+                <div class="user-avatar">JD</div>
+                <div class="user-info">
+                    <div class="user-name" id="userName">John Doe</div>
+                    <div class="user-plan">Pro Plan</div>
+                </div>
+            </div>
+            <button class="logout-btn" onclick="logout()">Logout</button>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="dashboard-main">
+        <header class="dashboard-header">
+            <div class="header-left">
+                <button class="menu-toggle" id="menuToggle">☰</button>
+                <h1>Energy Dashboard</h1>
+            </div>
+            <div class="header-right">
+                <button class="icon-btn notification-btn">
+                    <span class="icon">🔔</span>
+                    <span class="badge">3</span>
+                </button>
+                <div class="user-menu">
+                    <div class="user-avatar">JD</div>
+                </div>
+            </div>
+        </header>
+
+        <div class="dashboard-content">
+            <!-- Top Stats -->
+            <div class="stats-grid">
+                <div class="stat-card" onclick="showEcoImpact()">
+                    <div class="stat-header">
+                        <span class="stat-label">Eco Impact</span>
+                        <span class="stat-icon">🌿</span>
+                    </div>
+                    <div class="stat-value" id="ecoImpact">24.5 kg</div>
+                    <div class="stat-footer">
+                        <span class="stat-change positive">↑ 8%</span>
+                        <span class="stat-period">CO₂ saved this month</span>
+                    </div>
+                </div>
+
+                <div class="stat-card" onclick="showSavings()">
+                    <div class="stat-header">
+                        <span class="stat-label">Total Savings</span>
+                        <span class="stat-icon">💰</span>
+                    </div>
+                    <div class="stat-value" id="totalSavings">$124.50</div>
+                    <div class="stat-footer">
+                        <span class="stat-change positive">↑ 12%</span>
+                        <span class="stat-period">vs last month</span>
+                    </div>
+                </div>
+
+                <div class="stat-card" onclick="showLiveEnergy()">
+                    <div class="stat-header">
+                        <span class="stat-label">Live Energy</span>
+                        <span class="stat-icon">⚡</span>
+                    </div>
+                    <div class="stat-value" id="liveEnergy">2.4 kWh</div>
+                    <div class="stat-footer">
+                        <span class="stat-change">→</span>
+                        <span class="stat-period">Current usage</span>
+                    </div>
+                </div>
+
+                <div class="stat-card" onclick="showEfficiency()">
+                    <div class="stat-header">
+                        <span class="stat-label">Efficiency</span>
+                        <span class="stat-icon">📊</span>
+                    </div>
+                    <div class="stat-value" id="efficiency">87%</div>
+                    <div class="stat-footer">
+                        <span class="stat-change positive">↑ 5%</span>
+                        <span class="stat-period">This week</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cleaen Score Widget -->
+            <div class="score-section">
+                <div class="score-card main-score">
+                    <div class="score-header">
+                        <h3>Your Cleaen Score</h3>
+                        <button class="info-btn">ⓘ</button>
+                    </div>
+                    <div class="score-circle">
+                        <svg class="score-ring" viewBox="0 0 200 200">
+                            <circle cx="100" cy="100" r="90" fill="none" stroke="#1E5631" stroke-width="12" opacity="0.2"/>
+                            <circle id="scoreProgress" cx="100" cy="100" r="90" fill="none" stroke="url(#scoreGradient)" stroke-width="12" stroke-dasharray="565" stroke-dashoffset="141" stroke-linecap="round" transform="rotate(-90 100 100)"/>
+                            <defs>
+                                <linearGradient id="scoreGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#4ADE80"/>
+                                    <stop offset="100%" stop-color="#1E5631"/>
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                        <div class="score-value">
+                            <span id="scoreNumber">750</span>
+                            <span class="score-label">Points</span>
+                        </div>
+                    </div>
+                    <div class="score-level">
+                        <span class="level-badge" id="userLevel">Automator</span>
+                        <div class="level-progress">
+                            <div class="level-bar">
+                                <div class="level-fill" id="levelFill" style="width: 50%"></div>
+                            </div>
+                            <span class="level-text">250 pts to Power Saver</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="recent-activity">
+                    <h3>Recent Activity</h3>
+                    <div class="activity-list">
+                        <div class="activity-item">
+                            <div class="activity-icon success">✓</div>
+                            <div class="activity-content">
+                                <div class="activity-title">Challenge Completed</div>
+                                <div class="activity-time">2 hours ago</div>
+                            </div>
+                            <div class="activity-points">+50</div>
+                        </div>
+                        <div class="activity-item">
+                            <div class="activity-icon">💡</div>
+                            <div class="activity-content">
+                                <div class="activity-title">Device Automated</div>
+                                <div class="activity-time">5 hours ago</div>
+                            </div>
+                            <div class="activity-points">+25</div>
+                        </div>
+                        <div class="activity-item">
+                            <div class="activity-icon">⚡</div>
+                            <div class="activity-content">
+                                <div class="activity-title">Peak Hour Avoided</div>
+                                <div class="activity-time">Yesterday</div>
+                            </div>
+                            <div class="activity-points">+15</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Energy Chart -->
+            <div class="chart-section">
+                <div class="chart-header">
+                    <h3>Energy Usage Trends</h3>
+                    <div class="chart-controls">
+                        <button class="chart-btn active" data-period="day">Day</button>
+                        <button class="chart-btn" data-period="week">Week</button>
+                        <button class="chart-btn" data-period="month">Month</button>
+                    </div>
+                </div>
+                <div class="chart-container">
+                    <canvas id="energyChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Devices Grid -->
+            <div class="devices-section">
+                <div class="section-header-row">
+                    <h3>Connected Devices</h3>
+                    <a href="devices.html" class="view-all-btn">View All →</a>
+                </div>
+                <div class="devices-grid" id="devicesGrid">
+                    <!-- Devices will be populated by JS -->
+                </div>
+            </div>
+
+            <!-- Active Challenges -->
+            <div class="challenges-section">
+                <div class="section-header-row">
+                    <h3>Active Challenges</h3>
+                    <a href="challenges.html" class="view-all-btn">View All →</a>
+                </div>
+                <div class="challenges-grid" id="challengesGrid">
+                    <!-- Challenges will be populated by JS -->
+                </div>
+            </div>
+
+            <!-- AI Insights -->
+            <div class="insights-section">
+                <h3>AI-Powered Insights</h3>
+                <div class="insights-list" id="insightsList">
+                    <!-- Insights will be populated by JS -->
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modals -->
+    <div class="modal" id="detailModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal()">×</button>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <script src="main.js"></script>
+</body>
+</html>

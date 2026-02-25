@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Devices - Cleaen</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="dashboard-page">
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="logo">
+                <div class="logo-icon">
+                    <svg viewBox="0 0 40 40" fill="none">
+                        <path d="M20 5C12 5 8 12 8 20C8 25 10 28 13 30L20 35L27 30C30 28 32 25 32 20C32 12 28 5 20 5Z" fill="url(#leafGrad)"/>
+                        <path d="M20 10C20 10 15 15 15 20C15 23 17 25 20 25C23 25 25 23 25 20C25 15 20 10 20 10Z" fill="rgba(255,255,255,0.3)"/>
+                        <defs>
+                            <linearGradient id="leafGrad" x1="8" y1="5" x2="32" y2="35">
+                                <stop offset="0%" stop-color="#4ADE80"/>
+                                <stop offset="100%" stop-color="#1E5631"/>
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                </div>
+                <img src="./images/Cleaen Logo2.png" alt="CLEsAEN Logo" class="logo-image">
+            </div>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="dashboard.html" class="nav-item">
+                <span class="nav-icon">📊</span>
+                <span>Dashboard</span>
+            </a>
+            <a href="analytics.html" class="nav-item">
+                <span class="nav-icon">📈</span>
+                <span>Analytics</span>
+            </a>
+            <a href="devices.html" class="nav-item active">
+                <span class="nav-icon">🔌</span>
+                <span>Devices</span>
+            </a>
+            <a href="challenges.html" class="nav-item">
+                <span class="nav-icon">🎯</span>
+                <span>Challenges</span>
+            </a>
+            <a href="leaderboard.html" class="nav-item">
+                <span class="nav-icon">🏆</span>
+                <span>Leaderboard</span>
+            </a>
+            <a href="settings.html" class="nav-item">
+                <span class="nav-icon">⚙️</span>
+                <span>Settings</span>
+            </a>
+        </nav>
+        <div class="sidebar-footer">
+            <div class="user-profile">
+                <div class="user-avatar">JD</div>
+                <div class="user-info">
+                    <div class="user-name">John Doe</div>
+                    <div class="user-plan">Pro Plan</div>
+                </div>
+            </div>
+            <button class="logout-btn" onclick="logout()">Logout</button>
+        </div>
+    </aside>
+
+    <main class="dashboard-main">
+        <header class="dashboard-header">
+            <div class="header-left">
+                <button class="menu-toggle" id="menuToggle">☰</button>
+                <h1>Device Management</h1>
+            </div>
+            <div class="header-right">
+                <button class="btn btn-primary" onclick="showNotification('Add Device feature coming soon!', 'info')">
+                    + Add Device
+                </button>
+            </div>
+        </header>
+
+        <div class="dashboard-content">
+            <!-- Filter Options -->
+            <div class="device-filters">
+                <button class="filter-btn active" data-filter="all">All Devices</button>
+                <button class="filter-btn" data-filter="on">Active</button>
+                <button class="filter-btn" data-filter="off">Inactive</button>
+                <button class="filter-btn" data-filter="locked">Locked</button>
+            </div>
+
+            <!-- Devices Grid -->
+            <div class="devices-grid" id="devicesGridFull">
+                <!-- Populated by JS -->
+            </div>
+
+            <!-- Device Categories -->
+            <div class="device-categories">
+                <h3>Devices by Category</h3>
+                
+                <div class="category-section">
+                    <h4>💡 Lighting (2 devices)</h4>
+                    <div class="devices-grid">
+                        <div class="device-card active">
+                            <div class="device-header">
+                                <div class="device-icon">💡</div>
+                                <span class="device-status on">ON</span>
+                            </div>
+                            <div class="device-name">Living Room Lights</div>
+                            <div class="device-usage">1.2 kWh</div>
+                            <div class="device-info">Today: 4.8 kWh • $0.58</div>
+                            <div class="device-actions">
+                                <button onclick="toggleDevice(1)">Turn Off</button>
+                                <button onclick="lockDevice(1)">Lock</button>
+                                <button onclick="showDeviceDetails(1)">Details</button>
+                            </div>
+                        </div>
+
+                        <div class="device-card">
+                            <div class="device-header">
+                                <div class="device-icon">💡</div>
+                                <span class="device-status off">OFF</span>
+                            </div>
+                            <div class="device-name">Bedroom Lights</div>
+                            <div class="device-usage">0.0 kWh</div>
+                            <div class="device-info">Today: 2.1 kWh • $0.25</div>
+                            <div class="device-actions">
+                                <button onclick="toggleDevice(7)">Turn On</button>
+                                <button onclick="lockDevice(7)">Lock</button>
+                                <button onclick="showDeviceDetails(7)">Details</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="category-section">
+                    <h4>❄️ Climate Control (2 devices)</h4>
+                    <div class="devices-grid">
+                        <div class="device-card active">
+                            <div class="device-header">
+                                <div class="device-icon">❄️</div>
+                                <span class="device-status on">ON</span>
+                            </div>
+                            <div class="device-name">Air Conditioner</div>
+                            <div class="device-usage">3.8 kWh</div>
+                            <div class="device-info">Today: 15.2 kWh • $1.82</div>
+                            <div class="device-actions">
+                                <button onclick="toggleDevice(2)">Turn Off</button>
+                                <button onclick="lockDevice(2)">Lock</button>
+                                <button onclick="showDeviceDetails(2)">Details</button>
+                            </div>
+                        </div>
+
+                        <div class="device-card active">
+                            <div class="device-header">
+                                <div class="device-icon">🚿</div>
+                                <span class="device-status on">ON</span>
+                            </div>
+                            <div class="device-name">Water Heater</div>
+                            <div class="device-usage">4.2 kWh</div>
+                            <div class="device-info">Today: 16.8 kWh • $2.02</div>
+                            <div class="device-actions">
+                                <button onclick="toggleDevice(6)">Turn Off</button>
+                                <button onclick="lockDevice(6)">Lock</button>
+                                <button onclick="showDeviceDetails(6)">Details</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="category-section">
+                    <h4>🍳 Kitchen (1 device)</h4>
+                    <div class="devices-grid">
+                        <div class="device-card active">
+                            <div class="device-header">
+                                <div class="device-icon">🍳</div>
+                                <span class="device-status on">ON</span>
+                            </div>
+                            <div class="device-name">Kitchen Appliances</div>
+                            <div class="device-usage">2.1 kWh</div>
+                            <div class="device-info">Today: 8.4 kWh • $1.01</div>
+                            <div class="device-actions">
+                                <button onclick="toggleDevice(4)">Turn Off</button>
+                                <button onclick="lockDevice(4)">Lock</button>
+                                <button onclick="showDeviceDetails(4)">Details</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="category-section">
+                    <h4>📺 Entertainment (1 device)</h4>
+                    <div class="devices-grid">
+                        <div class="device-card">
+                            <div class="device-header">
+                                <div class="device-icon">📺</div>
+                                <span class="device-status off">OFF</span>
+                            </div>
+                            <div class="device-name">TV & Entertainment</div>
+                            <div class="device-usage">0.0 kWh</div>
+                            <div class="device-info">Today: 3.2 kWh • $0.38</div>
+                            <div class="device-actions">
+                                <button onclick="toggleDevice(3)">Turn On</button>
+                                <button onclick="lockDevice(3)">Lock</button>
+                                <button onclick="showDeviceDetails(3)">Details</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="category-section">
+                    <h4>🧺 Appliances (1 device)</h4>
+                    <div class="devices-grid">
+                        <div class="device-card">
+                            <div class="device-header">
+                                <div class="device-icon">🧺</div>
+                                <span class="device-status off">OFF</span>
+                            </div>
+                            <div class="device-name">Washing Machine</div>
+                            <div class="device-usage">0.0 kWh</div>
+                            <div class="device-info">Today: 1.8 kWh • $0.22</div>
+                            <div class="device-actions">
+                                <button onclick="toggleDevice(5)">Turn On</button>
+                                <button onclick="lockDevice(5)">Lock</button>
+                                <button onclick="showDeviceDetails(5)">Details</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Automation Schedules -->
+            <div class="automation-section">
+                <div class="section-header-row">
+                    <h3>Automation Schedules</h3>
+                    <button class="btn btn-primary" onclick="showNotification('Create Schedule feature coming soon!', 'info')">
+                        + Create Schedule
+                    </button>
+                </div>
+                <div class="automation-list">
+                    <div class="automation-card">
+                        <div class="automation-icon">🌙</div>
+                        <div class="automation-content">
+                            <h4>Night Mode</h4>
+                            <p>Turn off living room lights at 11:00 PM</p>
+                            <div class="automation-status">
+                                <span class="status-badge active">Active</span>
+                                <span class="automation-time">Every day</span>
+                            </div>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+
+                    <div class="automation-card">
+                        <div class="automation-icon">☀️</div>
+                        <div class="automation-content">
+                            <h4>Morning Routine</h4>
+                            <p>Turn on water heater at 6:00 AM on weekdays</p>
+                            <div class="automation-status">
+                                <span class="status-badge active">Active</span>
+                                <span class="automation-time">Mon-Fri</span>
+                            </div>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+
+                    <div class="automation-card">
+                        <div class="automation-icon">⚡</div>
+                        <div class="automation-content">
+                            <h4>Peak Hour Saver</h4>
+                            <p>Reduce AC usage during 5-9 PM</p>
+                            <div class="automation-status">
+                                <span class="status-badge">Inactive</span>
+                                <span class="automation-time">Daily</span>
+                            </div>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox">
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal for device details -->
+    <div class="modal" id="detailModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal()">×</button>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <script src="main.js"></script>
+</body>
+</html>

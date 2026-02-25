@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Onboarding - Cleaen</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="onboarding-page">
+    <div class="onboarding-container">
+        <div class="onboarding-header">
+            <div class="logo">
+                <div class="logo-icon">
+                    <svg viewBox="0 0 40 40" fill="none">
+                        <path d="M20 5C12 5 8 12 8 20C8 25 10 28 13 30L20 35L27 30C30 28 32 25 32 20C32 12 28 5 20 5Z" fill="url(#leafGrad)"/>
+                        <path d="M20 10C20 10 15 15 15 20C15 23 17 25 20 25C23 25 25 23 25 20C25 15 20 10 20 10Z" fill="rgba(255,255,255,0.3)"/>
+                        <defs>
+                            <linearGradient id="leafGrad" x1="8" y1="5" x2="32" y2="35">
+                                <stop offset="0%" stop-color="#4ADE80"/>
+                                <stop offset="100%" stop-color="#1E5631"/>
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                </div>
+                <img src="./images/Cleaen Logo2.png" alt="CLEsAEN Logo" class="logo-image">
+            </div>
+            <button id="skipOnboarding" class="skip-btn">Skip →</button>
+        </div>
+
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+
+        <div class="onboarding-content">
+            <!-- Step 1 -->
+            <div class="onboarding-step active" id="step1">
+                <div class="step-icon">🎯</div>
+                <h2 class="step-title">What are your energy goals?</h2>
+                <p class="step-subtitle">Select all that apply to personalize your experience</p>
+                <div class="goal-options">
+                    <label class="goal-card">
+                        <input type="checkbox" name="goal" value="save-money">
+                        <div class="goal-content">
+                            <div class="goal-icon">💰</div>
+                            <h3>Save Money</h3>
+                            <p>Reduce your energy bills</p>
+                        </div>
+                    </label>
+                    <label class="goal-card">
+                        <input type="checkbox" name="goal" value="reduce-usage">
+                        <div class="goal-content">
+                            <div class="goal-icon">⚡</div>
+                            <h3>Reduce Usage</h3>
+                            <p>Lower overall consumption</p>
+                        </div>
+                    </label>
+                    <label class="goal-card">
+                        <input type="checkbox" name="goal" value="sustainability">
+                        <div class="goal-content">
+                            <div class="goal-icon">🌍</div>
+                            <h3>Sustainability</h3>
+                            <p>Help the environment</p>
+                        </div>
+                    </label>
+                    <label class="goal-card">
+                        <input type="checkbox" name="goal" value="automation">
+                        <div class="goal-content">
+                            <div class="goal-icon">🤖</div>
+                            <h3>Automation</h3>
+                            <p>Smart device control</p>
+                        </div>
+                    </label>
+                </div>
+                <button class="btn btn-primary" onclick="nextStep()">Continue</button>
+            </div>
+
+            <!-- Step 2 -->
+            <div class="onboarding-step" id="step2">
+                <div class="step-icon">🏠</div>
+                <h2 class="step-title">Tell us about your household</h2>
+                <p class="step-subtitle">This helps us provide better recommendations</p>
+                <div class="form-container">
+                    <div class="form-group">
+                        <label>Household Size</label>
+                        <select id="householdSize">
+                            <option value="">Select...</option>
+                            <option value="1">1 person</option>
+                            <option value="2">2 people</option>
+                            <option value="3">3 people</option>
+                            <option value="4">4 people</option>
+                            <option value="5">5+ people</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Property Type</label>
+                        <select id="propertyType">
+                            <option value="">Select...</option>
+                            <option value="apartment">Apartment</option>
+                            <option value="house">House</option>
+                            <option value="condo">Condo</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Approximate Square Footage</label>
+                        <select id="squareFootage">
+                            <option value="">Select...</option>
+                            <option value="<500">Less than 500 sq ft</option>
+                            <option value="500-1000">500-1000 sq ft</option>
+                            <option value="1000-1500">1000-1500 sq ft</option>
+                            <option value="1500-2000">1500-2000 sq ft</option>
+                            <option value=">2000">More than 2000 sq ft</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="button-group">
+                    <button class="btn btn-secondary" onclick="prevStep()">Back</button>
+                    <button class="btn btn-primary" onclick="nextStep()">Continue</button>
+                </div>
+            </div>
+
+            <!-- Step 3 -->
+            <div class="onboarding-step" id="step3">
+                <div class="step-icon">🔌</div>
+                <h2 class="step-title">Device Setup</h2>
+                <p class="step-subtitle">Do you have smart devices to connect?</p>
+                <div class="device-option-cards">
+                    <label class="device-option-card">
+                        <input type="radio" name="deviceSetup" value="yes">
+                        <div class="option-content">
+                            <div class="option-icon">✓</div>
+                            <h3>Yes, I have smart devices</h3>
+                            <p>Connect them now for real-time monitoring</p>
+                        </div>
+                    </label>
+                    <label class="device-option-card">
+                        <input type="radio" name="deviceSetup" value="later" checked>
+                        <div class="option-content">
+                            <div class="option-icon">⏱</div>
+                            <h3>I'll set up later</h3>
+                            <p>Use the simulated dashboard for now</p>
+                        </div>
+                    </label>
+                </div>
+                <div class="button-group">
+                    <button class="btn btn-secondary" onclick="prevStep()">Back</button>
+                    <button class="btn btn-primary" onclick="nextStep()">Continue</button>
+                </div>
+            </div>
+
+            <!-- Step 4 -->
+            <div class="onboarding-step" id="step4">
+                <div class="step-icon">⚙️</div>
+                <h2 class="step-title">Preferences</h2>
+                <p class="step-subtitle">Customize your Cleaen experience</p>
+                <div class="preferences-container">
+                    <div class="preference-item">
+                        <div class="preference-info">
+                            <h4>Email Notifications</h4>
+                            <p>Receive insights and tips via email</p>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                    <div class="preference-item">
+                        <div class="preference-info">
+                            <h4>Smart Automation</h4>
+                            <p>Allow automatic device optimization</p>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                    <div class="preference-item">
+                        <div class="preference-info">
+                            <h4>Weekly Reports</h4>
+                            <p>Get weekly energy usage summaries</p>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                </div>
+                <div class="button-group">
+                    <button class="btn btn-secondary" onclick="prevStep()">Back</button>
+                    <button class="btn btn-primary" onclick="completeOnboarding()">Complete Setup</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="main.js"></script>
+</body>
+</html>

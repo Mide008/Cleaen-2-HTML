@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings - Cleaen</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="dashboard-page settings-page">
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="logo">
+                <div class="logo-icon">
+                    <svg viewBox="0 0 40 40" fill="none">
+                        <path d="M20 5C12 5 8 12 8 20C8 25 10 28 13 30L20 35L27 30C30 28 32 25 32 20C32 12 28 5 20 5Z" fill="url(#leafGrad)"/>
+                        <path d="M20 10C20 10 15 15 15 20C15 23 17 25 20 25C23 25 25 23 25 20C25 15 20 10 20 10Z" fill="rgba(255,255,255,0.3)"/>
+                        <defs>
+                            <linearGradient id="leafGrad" x1="8" y1="5" x2="32" y2="35">
+                                <stop offset="0%" stop-color="#4ADE80"/>
+                                <stop offset="100%" stop-color="#1E5631"/>
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                </div>
+                <img src="./images/Cleaen Logo2.png" alt="CLEsAEN Logo" class="logo-image">
+            </div>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="dashboard.html" class="nav-item">
+                <span class="nav-icon">📊</span>
+                <span>Dashboard</span>
+            </a>
+            <a href="analytics.html" class="nav-item">
+                <span class="nav-icon">📈</span>
+                <span>Analytics</span>
+            </a>
+            <a href="devices.html" class="nav-item">
+                <span class="nav-icon">🔌</span>
+                <span>Devices</span>
+            </a>
+            <a href="challenges.html" class="nav-item">
+                <span class="nav-icon">🎯</span>
+                <span>Challenges</span>
+            </a>
+            <a href="leaderboard.html" class="nav-item">
+                <span class="nav-icon">🏆</span>
+                <span>Leaderboard</span>
+            </a>
+            <a href="settings.html" class="nav-item active">
+                <span class="nav-icon">⚙️</span>
+                <span>Settings</span>
+            </a>
+        </nav>
+        <div class="sidebar-footer">
+            <div class="user-profile">
+                <div class="user-avatar">JD</div>
+                <div class="user-info">
+                    <div class="user-name" id="userName">John Doe</div>
+                    <div class="user-plan">Pro Plan</div>
+                </div>
+            </div>
+            <button class="logout-btn" onclick="logout()">Logout</button>
+        </div>
+    </aside>
+
+    <main class="dashboard-main">
+        <header class="dashboard-header">
+            <div class="header-left">
+                <button class="menu-toggle" id="menuToggle">☰</button>
+                <h1>Settings</h1>
+            </div>
+        </header>
+
+        <div class="dashboard-content settings-content">
+            <div class="settings-nav">
+                <button class="settings-tab active" data-tab="profile">Profile</button>
+                <button class="settings-tab" data-tab="preferences">Preferences</button>
+                <button class="settings-tab" data-tab="notifications">Notifications</button>
+                <button class="settings-tab" data-tab="billing">Billing</button>
+                <button class="settings-tab" data-tab="security">Security</button>
+            </div>
+
+            <div class="settings-panel active" id="profile">
+                <h2>Profile Settings</h2>
+                <div class="setting-group">
+                    <label>Full Name</label>
+                    <input type="text" id="settingName" value="John Doe" class="setting-input">
+                </div>
+                <div class="setting-group">
+                    <label>Email</label>
+                    <input type="email" id="settingEmail" value="john@example.com" class="setting-input">
+                </div>
+                <div class="setting-group">
+                    <label>Household Size</label>
+                    <select id="settingHousehold" class="setting-input">
+                        <option value="1">1 person</option>
+                        <option value="2" selected>2 people</option>
+                        <option value="3">3 people</option>
+                        <option value="4">4 people</option>
+                        <option value="5">5+ people</option>
+                    </select>
+                </div>
+                <button class="btn btn-primary" onclick="saveProfile()">Save Changes</button>
+            </div>
+
+            <div class="settings-panel" id="preferences">
+                <h2>Preferences</h2>
+                <div class="preference-item">
+                    <div class="preference-info">
+                        <h4>Dark Mode</h4>
+                        <p>Use dark theme across the app</p>
+                    </div>
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="darkModeToggle" checked>
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+                <div class="preference-item">
+                    <div class="preference-info">
+                        <h4>Auto-optimize</h4>
+                        <p>Let Cleaen optimize devices automatically</p>
+                    </div>
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="autoOptimize" checked>
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+                <div class="preference-item">
+                    <div class="preference-info">
+                        <h4>Energy Limit Alerts</h4>
+                        <p>Get notified when approaching limits</p>
+                    </div>
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="limitAlerts" checked>
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="settings-panel" id="notifications">
+                <h2>Notification Settings</h2>
+                <div class="preference-item">
+                    <div class="preference-info">
+                        <h4>Email Notifications</h4>
+                        <p>Receive updates via email</p>
+                    </div>
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="emailNotif" checked>
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+                <div class="preference-item">
+                    <div class="preference-info">
+                        <h4>Weekly Reports</h4>
+                        <p>Get weekly energy summaries</p>
+                    </div>
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="weeklyReports" checked>
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+                <div class="preference-item">
+                    <div class="preference-info">
+                        <h4>Challenge Updates</h4>
+                        <p>Notifications about challenges</p>
+                    </div>
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="challengeNotif" checked>
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="settings-panel" id="billing">
+                <h2>Billing & Subscription</h2>
+                <div class="current-plan-card">
+                    <h3>Current Plan: Pro</h3>
+                    <p class="plan-price">$29/month</p>
+                    <p class="plan-status">Next billing: Feb 15, 2026</p>
+                    <button class="btn btn-secondary">Upgrade to Enterprise</button>
+                    <button class="btn btn-text">Cancel Subscription</button>
+                </div>
+            </div>
+
+            <div class="settings-panel" id="security">
+                <h2>Security</h2>
+                <div class="setting-group">
+                    <label>Current Password</label>
+                    <input type="password" class="setting-input" placeholder="Enter current password">
+                </div>
+                <div class="setting-group">
+                    <label>New Password</label>
+                    <input type="password" class="setting-input" placeholder="Enter new password">
+                </div>
+                <div class="setting-group">
+                    <label>Confirm Password</label>
+                    <input type="password" class="setting-input" placeholder="Confirm new password">
+                </div>
+                <button class="btn btn-primary">Update Password</button>
+            </div>
+        </div>
+    </main>
+
+    <script src="main.js"></script>
+</body>
+</html>

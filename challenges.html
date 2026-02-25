@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Challenges - Cleaen</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="dashboard-page">
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="logo">
+                <div class="logo-icon">
+                    <svg viewBox="0 0 40 40" fill="none">
+                        <path d="M20 5C12 5 8 12 8 20C8 25 10 28 13 30L20 35L27 30C30 28 32 25 32 20C32 12 28 5 20 5Z" fill="url(#leafGrad)"/>
+                        <path d="M20 10C20 10 15 15 15 20C15 23 17 25 20 25C23 25 25 23 25 20C25 15 20 10 20 10Z" fill="rgba(255,255,255,0.3)"/>
+                        <defs>
+                            <linearGradient id="leafGrad" x1="8" y1="5" x2="32" y2="35">
+                                <stop offset="0%" stop-color="#4ADE80"/>
+                                <stop offset="100%" stop-color="#1E5631"/>
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                </div>
+                <img src="./images/Cleaen Logo2.png" alt="CLEsAEN Logo" class="logo-image">
+            </div>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="dashboard.html" class="nav-item">
+                <span class="nav-icon">📊</span>
+                <span>Dashboard</span>
+            </a>
+            <a href="analytics.html" class="nav-item">
+                <span class="nav-icon">📈</span>
+                <span>Analytics</span>
+            </a>
+            <a href="devices.html" class="nav-item">
+                <span class="nav-icon">🔌</span>
+                <span>Devices</span>
+            </a>
+            <a href="challenges.html" class="nav-item active">
+                <span class="nav-icon">🎯</span>
+                <span>Challenges</span>
+            </a>
+            <a href="leaderboard.html" class="nav-item">
+                <span class="nav-icon">🏆</span>
+                <span>Leaderboard</span>
+            </a>
+            <a href="settings.html" class="nav-item">
+                <span class="nav-icon">⚙️</span>
+                <span>Settings</span>
+            </a>
+        </nav>
+        <div class="sidebar-footer">
+            <div class="user-profile">
+                <div class="user-avatar">JD</div>
+                <div class="user-info">
+                    <div class="user-name">John Doe</div>
+                    <div class="user-plan">Pro Plan</div>
+                </div>
+            </div>
+            <button class="logout-btn" onclick="logout()">Logout</button>
+        </div>
+    </aside>
+
+    <main class="dashboard-main">
+        <header class="dashboard-header">
+            <div class="header-left">
+                <button class="menu-toggle" id="menuToggle">☰</button>
+                <h1>Energy Challenges</h1>
+            </div>
+        </header>
+
+        <div class="dashboard-content">
+            <!-- Challenge Stats -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <span class="stat-label">Active Challenges</span>
+                        <span class="stat-icon">🎯</span>
+                    </div>
+                    <div class="stat-value">3</div>
+                    <div class="stat-footer">
+                        <span class="stat-period">in progress</span>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <span class="stat-label">Completed</span>
+                        <span class="stat-icon">✓</span>
+                    </div>
+                    <div class="stat-value">12</div>
+                    <div class="stat-footer">
+                        <span class="stat-period">all time</span>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <span class="stat-label">Points Earned</span>
+                        <span class="stat-icon">⭐</span>
+                    </div>
+                    <div class="stat-value">750</div>
+                    <div class="stat-footer">
+                        <span class="stat-period">total points</span>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <span class="stat-label">Success Rate</span>
+                        <span class="stat-icon">📊</span>
+                    </div>
+                    <div class="stat-value">85%</div>
+                    <div class="stat-footer">
+                        <span class="stat-change positive">↑ 5%</span>
+                        <span class="stat-period">this month</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Active Challenges -->
+            <div class="challenges-section">
+                <h3>Active Challenges</h3>
+                <div class="challenges-grid">
+                    <div class="challenge-card active-challenge">
+                        <div class="challenge-header">
+                            <div class="challenge-icon">⚡</div>
+                            <div class="challenge-reward">+50 pts</div>
+                        </div>
+                        <h4 class="challenge-title">Peak Hour Warrior</h4>
+                        <p class="challenge-description">Avoid energy usage during peak hours (5-9 PM) for 5 consecutive days</p>
+                        <div class="challenge-progress-bar">
+                            <div class="challenge-progress-fill" style="width: 65%"></div>
+                        </div>
+                        <p class="challenge-progress-text">65% complete • 2 days remaining</p>
+                        <div class="challenge-footer">
+                            <span class="challenge-time">⏱ 2 days left</span>
+                            <button class="btn btn-secondary btn-sm">View Details</button>
+                        </div>
+                    </div>
+
+                    <div class="challenge-card active-challenge">
+                        <div class="challenge-header">
+                            <div class="challenge-icon">🎯</div>
+                            <div class="challenge-reward">+100 pts</div>
+                        </div>
+                        <h4 class="challenge-title">Efficiency Master</h4>
+                        <p class="challenge-description">Reduce your overall energy consumption by 15% this month</p>
+                        <div class="challenge-progress-bar">
+                            <div class="challenge-progress-fill" style="width: 80%"></div>
+                        </div>
+                        <p class="challenge-progress-text">80% complete • 12% reduction achieved</p>
+                        <div class="challenge-footer">
+                            <span class="challenge-time">⏱ 8 days left</span>
+                            <button class="btn btn-secondary btn-sm">View Details</button>
+                        </div>
+                    </div>
+
+                    <div class="challenge-card active-challenge">
+                        <div class="challenge-header">
+                            <div class="challenge-icon">💰</div>
+                            <div class="challenge-reward">+75 pts</div>
+                        </div>
+                        <h4 class="challenge-title">Weekly Saver</h4>
+                        <p class="challenge-description">Save at least $10 on your energy bill this week</p>
+                        <div class="challenge-progress-bar">
+                            <div class="challenge-progress-fill" style="width: 45%"></div>
+                        </div>
+                        <p class="challenge-progress-text">45% complete • $4.50 saved so far</p>
+                        <div class="challenge-footer">
+                            <span class="challenge-time">⏱ 4 days left</span>
+                            <button class="btn btn-secondary btn-sm">View Details</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Available Challenges -->
+            <div class="challenges-section">
+                <h3>Available Challenges</h3>
+                <div class="challenges-grid">
+                    <div class="challenge-card available-challenge">
+                        <div class="challenge-header">
+                            <div class="challenge-icon">🌙</div>
+                            <div class="challenge-reward">+40 pts</div>
+                        </div>
+                        <h4 class="challenge-title">Night Owl</h4>
+                        <p class="challenge-description">Keep energy usage under 1 kWh between 10 PM - 6 AM for 7 days</p>
+                        <div class="challenge-footer">
+                            <span class="challenge-difficulty easy">Easy</span>
+                            <button class="btn btn-primary btn-sm" onclick="showNotification('Challenge started!', 'success')">Start Challenge</button>
+                        </div>
+                    </div>
+
+                    <div class="challenge-card available-challenge">
+                        <div class="challenge-header">
+                            <div class="challenge-icon">🔌</div>
+                            <div class="challenge-reward">+60 pts</div>
+                        </div>
+                        <h4 class="challenge-title">Device Detective</h4>
+                        <p class="challenge-description">Identify and eliminate 3 vampire power devices (standby consumption)</p>
+                        <div class="challenge-footer">
+                            <span class="challenge-difficulty medium">Medium</span>
+                            <button class="btn btn-primary btn-sm" onclick="showNotification('Challenge started!', 'success')">Start Challenge</button>
+                        </div>
+                    </div>
+
+                    <div class="challenge-card available-challenge">
+                        <div class="challenge-header">
+                            <div class="challenge-icon">🌍</div>
+                            <div class="challenge-reward">+150 pts</div>
+                        </div>
+                        <h4 class="challenge-title">Carbon Crusher</h4>
+                        <p class="challenge-description">Reduce your carbon footprint by 50 kg CO₂ this month</p>
+                        <div class="challenge-footer">
+                            <span class="challenge-difficulty hard">Hard</span>
+                            <button class="btn btn-primary btn-sm" onclick="showNotification('Challenge started!', 'success')">Start Challenge</button>
+                        </div>
+                    </div>
+
+                    <div class="challenge-card available-challenge">
+                        <div class="challenge-header">
+                            <div class="challenge-icon">🤖</div>
+                            <div class="challenge-reward">+80 pts</div>
+                        </div>
+                        <h4 class="challenge-title">Automation Expert</h4>
+                        <p class="challenge-description">Set up 5 automation rules and keep them active for 2 weeks</p>
+                        <div class="challenge-footer">
+                            <span class="challenge-difficulty medium">Medium</span>
+                            <button class="btn btn-primary btn-sm" onclick="showNotification('Challenge started!', 'success')">Start Challenge</button>
+                        </div>
+                    </div>
+
+                    <div class="challenge-card available-challenge">
+                        <div class="challenge-header">
+                            <div class="challenge-icon">☀️</div>
+                            <div class="challenge-reward">+45 pts</div>
+                        </div>
+                        <h4 class="challenge-title">Solar Shift</h4>
+                        <p class="challenge-description">Use 70% of your energy during daylight hours (6 AM - 6 PM)</p>
+                        <div class="challenge-footer">
+                            <span class="challenge-difficulty easy">Easy</span>
+                            <button class="btn btn-primary btn-sm" onclick="showNotification('Challenge started!', 'success')">Start Challenge</button>
+                        </div>
+                    </div>
+
+                    <div class="challenge-card available-challenge">
+                        <div class="challenge-header">
+                            <div class="challenge-icon">📉</div>
+                            <div class="challenge-reward">+120 pts</div>
+                        </div>
+                        <h4 class="challenge-title">Consistency King</h4>
+                        <p class="challenge-description">Maintain energy usage within 10% variance for 30 days</p>
+                        <div class="challenge-footer">
+                            <span class="challenge-difficulty hard">Hard</span>
+                            <button class="btn btn-primary btn-sm" onclick="showNotification('Challenge started!', 'success')">Start Challenge</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Completed Challenges -->
+            <div class="challenges-section">
+                <h3>Recently Completed</h3>
+                <div class="completed-list">
+                    <div class="completed-challenge">
+                        <div class="completed-icon success">✓</div>
+                        <div class="completed-content">
+                            <h4>Weekend Warrior</h4>
+                            <p>Reduced weekend usage by 20%</p>
+                        </div>
+                        <div class="completed-reward">+55 pts</div>
+                        <div class="completed-date">2 days ago</div>
+                    </div>
+
+                    <div class="completed-challenge">
+                        <div class="completed-icon success">✓</div>
+                        <div class="completed-content">
+                            <h4>Early Bird</h4>
+                            <p>Shifted 40% of usage to morning hours</p>
+                        </div>
+                        <div class="completed-reward">+65 pts</div>
+                        <div class="completed-date">5 days ago</div>
+                    </div>
+
+                    <div class="completed-challenge">
+                        <div class="completed-icon success">✓</div>
+                        <div class="completed-content">
+                            <h4>Budget Boss</h4>
+                            <p>Stayed under $80 budget for the month</p>
+                        </div>
+                        <div class="completed-reward">+90 pts</div>
+                        <div class="completed-date">1 week ago</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Leaderboard Preview -->
+            <div class="challenge-leaderboard">
+                <div class="section-header-row">
+                    <h3>Challenge Leaderboard</h3>
+                    <a href="leaderboard.html" class="view-all-btn">View Full Leaderboard →</a>
+                </div>
+                <div class="mini-leaderboard">
+                    <div class="mini-rank-item">
+                        <span class="rank">1</span>
+                        <span class="name">Mike J.</span>
+                        <span class="points">1,892 pts</span>
+                    </div>
+                    <div class="mini-rank-item">
+                        <span class="rank">2</span>
+                        <span class="name">Sarah A.</span>
+                        <span class="points">1,245 pts</span>
+                    </div>
+                    <div class="mini-rank-item">
+                        <span class="rank">3</span>
+                        <span class="name">Lisa K.</span>
+                        <span class="points">1,103 pts</span>
+                    </div>
+                    <div class="mini-rank-item highlight">
+                        <span class="rank">10</span>
+                        <span class="name">You</span>
+                        <span class="points">750 pts</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="main.js"></script>
+</body>
+</html>
